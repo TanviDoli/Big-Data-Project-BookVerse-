@@ -1,0 +1,40 @@
+# Python dependencies for BookVerse (Python 3.10 + OpenJDK 11)
+# Core Big Data
+pyspark==3.5.5
+pyarrow>=14.0
+
+# ML / NLP / Numerical
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+scikit-learn>=1.3
+torch>=2.1
+gensim>=4.3
+sentence-transformers>=3.0
+beautifulsoup4>=4.12
+tqdm>=4.66
+joblib>=1.3
+
+# MongoDB
+pymongo>=4.6
+
+# Backend / API / Security
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.6
+email-validator>=2.1
+argon2-cffi>=23.1
+PyJWT>=2.8
+python-dotenv>=1.0
+python-multipart>=0.0.9
+slowapi>=0.1.9
+
+# Evaluation / Visualization / Ops
+matplotlib>=3.8
+seaborn>=0.13
+PyYAML>=6.0
+psutil>=5.9
+
+# Testing
+pytest>=8.0
+httpx>=0.27

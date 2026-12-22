@@ -1,0 +1,95 @@
+# BookVerse dataset & training profiles (configs/profiles.yaml)
+# Hardware profile: i7-1355U (10c/12t), 13.55 GB RAM, Intel Iris Xe (CPU-only), C: 22 GB free, D: 212 GB free
+
+raw_files:
+  books_json: "goodreads_books.json/goodreads_books.json"
+  interactions_csv: "goodreads_interactions.csv"
+  book_id_map_csv: "book_id_map.csv"
+  user_id_map_csv: "user_id_map.csv"
+  authors_json: "goodreads_book_authors.json"
+  genres_json: "goodreads_book_genres_initial.json"
+
+spark:
+  driver_memory: "3g"
+  shuffle_partitions: 32
+  default_parallelism: 12
+  local_dir: "D:/BookVerseData/spark_tmp"
+  java_home: "C:/Program Files/jdk-11.0.0.2"
+  hadoop_home: "tools/hadoop"
+
+profiles:
+  smoke:
+    description: "Fast end-to-end verification subset (~100k explicit interactions)"
+    interaction_scan_limit: 250000
+    min_book_interactions: 3
+    min_user_interactions: 5
+    max_books: 8000
+    max_users: 4000
+    cold_book_work_ratio: 0.15
+    cold_user_ratio: 0.15
+    als_ranks: [32]
+    als_regs: [0.1]
+    als_max_iter: 10
+    seed: 42
+
+  dev:
+    description: "Rich development & website catalogue (~600k explicit interactions, coherent k-core)"
+    interaction_scan_limit: 2500000
+    min_book_interactions: 5
+    min_user_interactions: 8
+    max_books: 20000
+    max_users: 15000
+    cold_book_work_ratio: 0.15
+    cold_user_ratio: 0.15
+    als_ranks: [32, 64]
+    als_regs: [0.05, 0.1, 0.15]
+    als_max_iter: 12
+    seed: 42
+
+  standard:
+    description: "Scaled academic evaluation subset (~2.5M explicit interactions, larger catalogue)"
+    interaction_scan_limit: 10000000
+    min_book_interactions: 8
+    min_user_interactions: 10
+    max_books: 35000
+    max_users: 40000
+    cold_book_work_ratio: 0.15
+    cold_user_ratio: 0.15
+    als_ranks: [32, 64, 96]
+    als_regs: [0.05, 0.1, 0.15]
+    als_max_iter: 15
+    seed: 42
+
+splits:
+  val_ratio_warm_interactions: 0.10
+  test_ratio_warm_interactions: 0.10
+  cold_user_support_k: 5
+  cold_user_eval_regimes: [0, 1, 3, 5]
+  relevance_threshold: 4
+
+nlp:
+  tfidf_max_features: 25000
+  tfidf_svd_dim: 256
+  word2vec_dim: 200
+  word2vec_epochs: 12
+  minilm_model: "sentence-transformers/all-MiniLM-L6-v2"
+  minilm_dim: 384
+  minilm_batch_size: 64
+  max_text_chars: 2000
+
+mappings:
+  ridge_alphas: [0.1, 1.0, 10.0, 50.0, 100.0, 300.0, 1000.0]
+  mlp:
+    hidden_dims: [256, 128]
+    dropout: 0.2
+    weight_decay: 0.001
+    lr: 0.001
+    batch_size: 256
+    epochs: 80
+    patience: 10
+
+serving:
+  fold_in_min_ratings: 5
+  fold_in_lambda: 1.0
+  rec_cache_ttl_seconds: 3600
+  default_top_k: 20

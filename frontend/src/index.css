@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bv-bg: #f6f5fb;
+  --bv-surface: #ffffff;
+  --bv-elevated: #eeebf8;
+  --bv-border: rgba(25, 25, 35, 0.1);
+  --bv-text: #141320;
+  --bv-muted: #5f5e75;
+  --bv-primary: #6d46d6;
+  --bv-accent: #7955dc;
+}
+
+.dark {
+  --bv-bg: #101018;
+  --bv-surface: #191923;
+  --bv-elevated: #232333;
+  --bv-border: rgba(255, 255, 255, 0.085);
+  --bv-text: #f5f4fa;
+  --bv-muted: #9a98b3;
+  --bv-primary: #7955dc;
+  --bv-accent: #a78bfa;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--bv-bg);
+    color: var(--bv-text);
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+.glass-panel {
+  background: color-mix(in srgb, var(--bv-surface) 84%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--bv-border);
+}
+
+.hero-orb {
+  background: radial-gradient(circle at center, rgba(121, 85, 220, 0.28) 0%, rgba(167, 139, 250, 0.08) 45%, transparent 72%);
+  filter: blur(40px);
+}
+
+.book-cover-fallback {
+  background: linear-gradient(145deg, #272047 0%, #191923 55%, #372566 100%);
+}
+html:not(.dark) .book-cover-fallback {
+  background: linear-gradient(145deg, #ece6ff 0%, #d8ccf8 55%, #cbb8ff 100%);
+}

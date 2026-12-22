@@ -1,0 +1,58 @@
+# Raw Goodreads datasets (never commit)
+goodreads_books.json/
+goodreads_interactions.csv
+book_id_map.csv
+user_id_map.csv
+goodreads_book_authors.json
+goodreads_book_genres_initial.json
+
+# Generated data, artifacts, models, caches
+data/
+artifacts/
+*.parquet
+*.npy
+*.pt
+*.pth
+*.joblib
+*.model
+*.pkl
+*.zip
+*.tar.gz
+*.tgz
+tools/
+
+# Secrets & local env
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+
+# Logs & temp
+logs/
+*.log
+tmp/
+.spark_tmp/
+derby.log
+metastore_db/
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
