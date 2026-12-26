@@ -153,8 +153,8 @@ class ServingBundle:
         if book_emb_map:
             emb_dim = int(next(iter(book_emb_map.values())).shape[0])
         interest_emb = None
-        if interest_text and interest_text.strip() and self.user_emb_name == "minilm":
-            interest_emb = self.embed_text(interest_text.strip(), emb_name="minilm")
+        if interest_text and interest_text.strip():
+            interest_emb = self.embed_text(interest_text.strip(), emb_name=self.user_emb_name)
         feat = build_single_user_feature(
             book_emb_map=book_emb_map,
             book_genres_map=book_genres_map,

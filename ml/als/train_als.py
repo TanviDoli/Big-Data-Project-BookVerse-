@@ -63,10 +63,15 @@ def train_als(profile: str, force: bool = False) -> dict:
 
         n_train = train_df.count()
         n_val = val_df.count()
-        print(f"[als:{profile}] Loaded train={n_train:,}, val={n_val:,}. Grid: ranks={ranks}, regs={regs}, maxIter={max_iter}")
+        train_mean = float(train_df.agg({"rating": "avg"}).collect()[0][0] or 0.0)
+        train_centered = train_df.withColumn("rating", train_df["rating"] - train_mean).cache()
+        print(
+            f"[als:{profile}] Loaded train={n_train:,} (mean={train_mean:.4f}), val={n_val:,}. "
+            f"Grid: ranks={ranks}, regs={regs}, maxIter={max_iter}"
+        )
 
-        evaluator = RegressionEvaluator(metricName="rmse", labelCol="rating", predictionCol="prediction")
-        mae_eval = RegressionEvaluator(metricName="mae", labelCol="rating", predictionCol="prediction")
+        evaluator = RegressionEvaluator(metricName="rmse", labelCol="rating", predictionCol="pred_rating")
+        mae_eval = RegressionEvaluator(metricName="mae", labelCol="rating", predictionCol="pred_rating")
 
         trials = []
         best_model = None
@@ -88,11 +93,15 @@ def train_als(profile: str, force: bool = False) -> dict:
                     coldStartStrategy="nan",
                     seed=seed,
                 )
-                model = als.fit(train_df)
+                model = als.fit(train_centered)
 
                 preds_val = model.transform(val_df).cache()
                 total_val = preds_val.count()
-                valid_val = preds_val.filter("prediction is not null and not isnan(prediction)").cache()
+                valid_val = (
+                    preds_val.filter("prediction is not null and not isnan(prediction)")
+                    .withColumn("pred_rating", preds_val["prediction"] + train_mean)
+                    .cache()
+                )
                 n_valid_val = valid_val.count()
                 rmse = float(evaluator.evaluate(valid_val)) if n_valid_val > 0 else float("inf")
                 mae = float(mae_eval.evaluate(valid_val)) if n_valid_val > 0 else float("inf")
@@ -186,6 +195,7 @@ def train_als(profile: str, force: bool = False) -> dict:
             "split_version": f"{profile}_v1_seed{seed}",
             "created_at": datetime.now(timezone.utc).isoformat(),
             "runtime_seconds": round(time.time() - t0, 2),
+            "train_mean_rating": round(train_mean, 5),
             "best_config": best_cfg,
             "trials": trials,
             "cold_start_nan_audit": cold_nan_report,

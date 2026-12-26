@@ -60,12 +60,12 @@ def clear_session_cookie(response: Response) -> None:
 
 
 def _extract_token(request: Request) -> str | None:
-    cookie_tok = request.cookies.get(settings.cookie_name)
-    if cookie_tok:
-        return cookie_tok
     auth_header = request.headers.get("Authorization", "")
     if auth_header.startswith("Bearer "):
         return auth_header[7:].strip()
+    cookie_tok = request.cookies.get(settings.cookie_name)
+    if cookie_tok:
+        return cookie_tok
     return None
 
 

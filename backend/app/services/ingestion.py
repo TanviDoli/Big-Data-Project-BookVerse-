@@ -97,7 +97,11 @@ def _run_ingestion_job(job_id: str, book_id: str) -> None:
 
         # Register any new genres/authors
         for g in book.get("genres") or []:
-            db.genres.update_one({"name": g}, {"$setOnInsert": {"name": g, "book_count": 0}, "$inc": {"book_count": 0}, "$set": {"updated_at": done_at}}, upsert=True)
+            db.genres.update_one(
+                {"name": g},
+                {"$setOnInsert": {"name": g, "book_count": 0}, "$set": {"updated_at": done_at}},
+                upsert=True,
+            )
 
         db.books.update_one(
             {"book_id": book_id},

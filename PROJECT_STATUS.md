@@ -1,70 +1,22 @@
 # BookVerse — Project Status (PROJECT_STATUS.md)
 
-**Last updated:** 2026-12-22T18:45+05:30
+**Last updated:** 2026-12-26T17:02+05:30
 **Spec:** `BOOKVERSE_MASTER_SPEC.md` (unchanged)
 
-## Current Phase
-- **Phase 1: Workspace, documents, environment audit & tracking** — IN PROGRESS
+## Current Status
+- **All core Big Data, ML/NLP, MongoDB, FastAPI, and React TypeScript phases are COMPLETE and VERIFIED.**
+- Live services running (`mongod` on `127.0.0.1:27017`, FastAPI on `127.0.0.1:8000`, Vite React on `localhost:5173`).
 
-## Hardware & Environment Summary
-| Component | Detected Value |
-|---|---|
-| OS | Windows 11 Home Single Language (10.0.26300, 64-bit) |
-| CPU | Intel Core i7-1355U (10 cores / 12 threads) |
-| RAM | 13.55 GB total (~2.3 GB free at initial audit) |
-| GPU | Intel Iris Xe Graphics (integrated; no CUDA; PyTorch CPU fallback) |
-| Storage | `C:` 22.1 GB free, `D:` 212.47 GB free |
-| Java | OpenJDK 11.0.0.2 (`C:\Program Files\jdk-11.0.0.2`) |
-| Python | 3.10.11 (primary for PySpark 3.5.x + ML), 3.14.2 (secondary) |
-| Node / npm | v24.18.0 / 11.16.0 (`npm.cmd`) |
-| Git | 2.55.0.windows.3 |
-| MongoDB | Checking installation options (winget / portable zip) |
-| Docker | Not installed |
+## Verified Milestones (`dev` profile)
+- **Dataset (`dev`):** `688,064` explicit 1–5 ratings, `4,843` users, `20,000` books (`18,929` unique works), `8,598` authors. Zero-rating implicit interactions (`1,316,141`) kept separate.
+- **Leakage-Safe Splits:** Automated assertions passed (`0` work overlap, `0` cold entity leakage, `0` train/eval pair overlap).
+- **Spark MLlib ALS:** Grid search selected `rank=64, regParam=0.1` (`val_RMSE=0.8563`, `val_MAE=0.6738`).
+- **NLP Embeddings:** TF-IDF+SVD (256-d), Word2Vec (200-d), Sentence-BERT `all-MiniLM-L6-v2` (384-d) for all `20,000` books.
+- **Mappers:** Item mapper `tfidf_svd + mlp_mse` (`WC_val_NDCG@10=0.0671`); User mapper `ridge(alpha=1000.0)` (`CW5_val_NDCG@10=0.0504`).
+- **MongoDB Feature Store:** `20,000` books (`16,998` existing, `3,002` new), `20,000` embeddings, `20,000` factors, `8,598` authors, `10` genres, `0` default user accounts.
+- **Tests:** `7/7` unit tests + `2/2` integration tests (`9/9` total) PASSING.
+- **Frontend Production Build:** `tsc && vite build` passed with zero errors.
 
-## Raw Goodreads Files Verified
-| File | Size (bytes) | Size (approx) | Format |
-|---|---:|---:|---|
-| `goodreads_books.json/goodreads_books.json` | 9,202,235,168 | 8.57 GB | JSONL (uncompressed) |
-| `goodreads_interactions.csv` | 4,318,621,741 | 4.02 GB | CSV (uncompressed) |
-| `goodreads_book_genres_initial.json` | 199,903,667 | 190.6 MB | JSONL |
-| `goodreads_book_authors.json` | 105,936,030 | 101.0 MB | JSONL |
-| `book_id_map.csv` | 37,846,957 | 36.1 MB | CSV |
-| `user_id_map.csv` | 34,934,710 | 33.3 MB | CSV |
-
-Note: Separate academic problem statement / literature review PDFs were not found in the workspace root or parent `Big Data/` directory. Referenced paper verified bibliographically: Omar, H. K., Frikha, M., & Jumaa, A. K. (2024), *"Improving Big Data Recommendation System Performance using NLP techniques with multi attributes"*, *Informatica*, 48(5), https://doi.org/10.31449/inf.v48i5.5255.
-
-## Phase Progress
-| Phase | Status | Notes |
-|---|---|---|
-| 1. Audit & tracking | IN PROGRESS | Hardware, raw files, schemas audited; tracking files created |
-| 2. Spark preprocessing | PENDING | Needs PySpark 3.5.x + winutils/hadoop.dll setup |
-| 3. Leakage-safe splits & eval framework | PENDING | |
-| 4. ALS training & extraction | PENDING | |
-| 5. NLP: TF-IDF, Word2Vec, MiniLM | PENDING | CPU batched inference + checkpoints |
-| 6. Book embedding -> ALS mapping (Ridge/MLP) | PENDING | |
-| 7. User preference -> ALS mapping (Ridge/MLP) | PENDING | |
-| 8. Four-scenario scoring & comparisons | PENDING | |
-| 9. MongoDB schema, indexes & import | PENDING | Portable/local MongoDB on `D:\BookVerseData\mongodb` |
-| 10. FastAPI backend & auth | PENDING | |
-| 11. Admin & live book ingestion | PENDING | |
-| 12. React + TS + Tailwind frontend | PENDING | |
-| 13. Vertical slice integration | PENDING | |
-| 14. Scale up & hyperparameter optimization | PENDING | |
-| 15. Final evaluation, latency & reports | PENDING | |
-| 16. Browser verification, E2E tests & docs | PENDING | |
-
-## Active Checkpoints & Artifacts
-- None yet.
-
-## Active Processes
-- None.
-
-## Blockers
-- None yet. (No CUDA GPU present; documented CPU fallback enabled.)
-
-## Next Steps
-1. Verify winget/MongoDB setup and initialize Git repo if needed.
-2. Create Python 3.10 `.venv` and install PySpark 3.5.5, sentence-transformers, gensim, pymongo, argon2-cffi, fastapi, etc.
-3. Configure `JAVA_HOME`, `HADOOP_HOME` (with Hadoop 3.3.x `winutils.exe` & `hadoop.dll`), and `D:\BookVerseData\`.
-4. Launch MongoDB locally and verify connection.
-5. Run Phase 2 Spark data audit & cleaning pipeline starting with `smoke`/`dev` profile, then scale to `standard` (2–5M interactions where feasible).
+## Blockers / Notes
+- **No NVIDIA CUDA GPU:** Executed on CPU (`i7-1355U`, `13.55 GB` RAM) with documented CPU fallback.
+- **Browser Subagent Chrome Remote Debugging:** Chrome `DevToolsActivePort` was not active in the user's browser profile (`chrome://inspect/#remote-debugging`), so interactive browser screenshots could not be captured automatically; backend/frontend HTTP serving and full API/MongoDB E2E workflows were verified directly via `httpx` and `pytest`.

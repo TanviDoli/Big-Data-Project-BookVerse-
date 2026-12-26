@@ -39,8 +39,8 @@ def test_full_user_personalization_and_admin_ingestion(api_client: TestClient):
 
     db = get_db()
     tag = uuid.uuid4().hex[:8]
-    u1_email = f"test_scifi_{tag}@bookverse.local"
-    u2_email = f"test_romance_{tag}@bookverse.local"
+    u1_email = f"test_scifi_{tag}@example.com"
+    u2_email = f"test_romance_{tag}@example.com"
     created_book_id = None
 
     try:

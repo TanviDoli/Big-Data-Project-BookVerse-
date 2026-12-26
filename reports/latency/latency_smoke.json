@@ -1,0 +1,74 @@
+{
+  "profile": "smoke",
+  "model_version": "bv_smoke_r32_tfidf_svd_ridge_v1",
+  "measured_at": "2026-12-23T15:19:55.854618+00:00",
+  "hardware": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "cpu_count_logical": 12,
+    "ram_total_gb": 13.55,
+    "ram_used_pct_during_bench": 90.9,
+    "device": "cpu"
+  },
+  "catalogue_size_total": 7514,
+  "rank": 32,
+  "scoring_and_topk_20_by_catalogue_size": {
+    "n_1000": {
+      "n_samples": 200,
+      "mean_ms": 0.015,
+      "median_ms": 0.013,
+      "p95_ms": 0.023,
+      "p99_ms": 0.027,
+      "min_ms": 0.012,
+      "max_ms": 0.042
+    },
+    "n_5000": {
+      "n_samples": 200,
+      "mean_ms": 0.047,
+      "median_ms": 0.05,
+      "p95_ms": 0.063,
+      "p99_ms": 0.069,
+      "min_ms": 0.023,
+      "max_ms": 0.117
+    },
+    "n_7514": {
+      "n_samples": 200,
+      "mean_ms": 0.041,
+      "median_ms": 0.041,
+      "p95_ms": 0.042,
+      "p99_ms": 0.048,
+      "min_ms": 0.041,
+      "max_ms": 0.062
+    }
+  },
+  "new_book_embed_and_map_cpu": {
+    "n_samples": 15,
+    "mean_ms": 11.337,
+    "median_ms": 11.217,
+    "p95_ms": 12.835,
+    "p99_ms": 12.851,
+    "min_ms": 9.396,
+    "max_ms": 12.855
+  },
+  "user_preference_map_cpu": {
+    "n_samples": 50,
+    "mean_ms": 0.484,
+    "median_ms": 0.379,
+    "p95_ms": 0.656,
+    "p99_ms": 2.271,
+    "min_ms": 0.336,
+    "max_ms": 3.761
+  },
+  "mongodb_feature_retrieval": {
+    "available": true,
+    "new_book_factor_count": 1144,
+    "bulk_new_factors_fetch": {
+      "n_samples": 10,
+      "mean_ms": 7.887,
+      "median_ms": 7.594,
+      "p95_ms": 10.572,
+      "p99_ms": 12.293,
+      "min_ms": 6.349,
+      "max_ms": 12.724
+    }
+  }
+}

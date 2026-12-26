@@ -351,13 +351,14 @@ def evaluate_all(profile: str) -> dict:
 
     cold_P_k5 = compute_cold_user_factors(5)
 
-    # Fold-in RLS user factors for cold_test users (k=5 warm support ratings)
+    # Fold-in RLS user factors for cold_test users (k=5 warm support ratings, mean-centered)
+    train_mean = float(als_meta.get("train_mean_rating", 0.0))
     cold_P_foldin: dict[int, np.ndarray] = {}
     for u in cold_test_users:
         h = [(b, r) for b, r in cold_sup_hist.get(u, [])[:5] if b in wb_to_qrow]
         if h:
             Q_sup = np.vstack([warm_item_mat[wb_to_qrow[b]] for b, _ in h])
-            r_sup = np.asarray([r for _, r in h], dtype=np.float32)
+            r_sup = np.asarray([r - train_mean for _, r in h], dtype=np.float32)
             cold_P_foldin[u] = fold_in_user_factor(Q_sup, r_sup, reg_lambda=fold_in_lam)
 
     # Evaluate all 4 scenarios!
@@ -521,6 +522,7 @@ def evaluate_all(profile: str) -> dict:
         "user_mapper_type": umap_meta["selected"]["model_type"],
         "minilm_model": cfg["nlp"]["minilm_model"],
         "max_text_chars": int(cfg["nlp"]["max_text_chars"]),
+        "train_mean_rating": train_mean,
         "fold_in_min_ratings": int(cfg["serving"]["fold_in_min_ratings"]),
         "fold_in_lambda": fold_in_lam,
         "test_summary": {

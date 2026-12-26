@@ -73,13 +73,36 @@ flowchart LR
 
 ---
 
-## 3. Empirical Results & Verification
-_Populated strictly from verified execution reports in `reports/` after training completes:_
-- Dataset audit: see `reports/dataset_audit/`
-- Evaluation metrics (all 4 scenarios & baselines): see `reports/evaluation/`
-- Latency & scalability benchmarks: see `reports/latency/`
-- Figures: see `reports/figures/`
-- Browser screenshots: see `reports/screenshots/`
+## 3. Empirical Results & Verification (`dev` Profile — 688,064 Explicit Ratings, 20,000 Books)
+
+### Dataset Audit (`reports/dataset_audit/audit_dev.json`)
+- **Scanned:** `2,500,000` interactions (`1,316,141` zero-rating implicit excluded from explicit ALS; `1,183,859` explicit 1–5 ratings).
+- **Cleaned k-Core Subset:** `688,064` explicit ratings, `4,843` users, `20,000` books (`18,929` unique `work_id`s), `8,598` authors, `99.2896%` sparsity.
+- **Metadata Completeness:** `97.25%` with descriptions ($\ge 20$ chars), `68.99%` with valid non-placeholder covers, `100%` with genres/authors.
+
+### Spark MLlib Explicit ALS & Mapping Selection
+- **Spark ALS (`ml/als/train_als.py`):** Grid search over `rank ∈ {32, 64}` × `regParam ∈ {0.05, 0.1, 0.15}` (mean-centered ratings `μ = 3.9558`). Selected **`rank = 64, regParam = 0.1`** (`val_RMSE = 0.8563`, `val_MAE = 0.6738`).
+- **Pure ALS Cold-Start Audit:** `0.00%` coverage (`44,813` NaN failures on `warm_cold_val`, `38,998` NaN failures on `cold_warm_val`).
+- **Item Mapper (`f_item`):** Selected **`tfidf_svd (256-d) + MLP (MSE)`** (`val_MSE = 0.0237`, `cos = 0.3325`, `WC_val NDCG@10 = 0.0671`) over Ridge (`0.0511`), Word2Vec+MLP (`0.0571`), and MiniLM+MLP (`0.0220`).
+- **User Mapper (`f_user`):** Selected **`Ridge (alpha=1000.0)`** (`val_MSE = 0.0256`, `cos = 0.3067`, `CW5_val NDCG@10 = 0.0504`) over MLP (`0.0395`).
+
+### Four-Scenario Untouched Test Results (`reports/evaluation/eval_dev.md`)
+| Scenario | Model | Recall@10 | NDCG@10 | HitRate@10 | Coverage |
+|---|---|---:|---:|---:|---:|
+| `warm_warm` | `bookverse_hybrid` (ALS) | 0.0044 | 0.0035 | 2.31% | 100.00% |
+| `warm_cold` | `pure_als` | 0.0000 | 0.0000 | 0.00% | 0.00% |
+| `warm_cold` | `bookverse_hybrid` (`p_u · f_item`) | 0.0279 | 0.0326 | 15.48% | 100.00% |
+| `cold_warm` | `pure_als` | 0.0000 | 0.0000 | 0.00% | 0.00% |
+| `cold_warm` | `bookverse_hybrid` (`f_user · q_i`) | 0.0087 | 0.0488 | 28.10% | 100.00% |
+| `cold_cold` | `pure_als` | 0.0000 | 0.0000 | 0.00% | 0.00% |
+| `cold_cold` | `bookverse_hybrid` (`f_user · f_item`) | 0.0152 | 0.0176 | 9.56% | 100.00% |
+
+### Latency & Scalability (`reports/latency/latency_dev.md`)
+- **Vectorized Scoring + Top-20:** `0.046 ms` (1k books) → `0.101 ms` (5k) → `0.185 ms` (10k) → `0.225 ms` (20k books, P95 `0.309 ms`).
+- **New-Book Embed + `f_item` (CPU):** `14.35 ms` mean (`P95 = 15.65 ms`).
+- **User Preference `f_user` (CPU):** `0.27 ms` mean (`P95 = 0.32 ms`).
+- **MongoDB Bulk Fetch (`3,002` new-book factors):** `32.74 ms` mean (`P95 = 36.59 ms`).
+- **Evaluation Figures:** `reports/figures/scenario_comparison_dev.png`, `reports/figures/cold_user_regimes_dev.png`.
 
 ---
 

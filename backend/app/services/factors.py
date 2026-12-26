@@ -73,9 +73,10 @@ def compute_and_store_user_factor(user_id: str) -> dict[str, Any]:
     vec: np.ndarray
 
     if len(warm_rated_q) >= settings.fold_in_min_ratings:
+        train_mean = float(bundle.manifest.get("train_mean_rating", 0.0))
         vec = fold_in_user_factor(
             np.vstack(warm_rated_q),
-            np.asarray(warm_rated_r, dtype=np.float32),
+            np.asarray([r - train_mean for r in warm_rated_r], dtype=np.float32),
             reg_lambda=settings.fold_in_lambda,
         )
         source = "folded_in"

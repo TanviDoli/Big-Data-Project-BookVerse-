@@ -67,6 +67,14 @@ def configure_spark_env(cfg: dict[str, Any] | None = None) -> None:
             os.environ["PATH"] = hadoop_bin + os.pathsep + os.environ.get("PATH", "")
 
     py_exec = sys.executable
+    if os.name == "nt":
+        try:
+            import ctypes
+            buf = ctypes.create_unicode_buffer(1024)
+            if ctypes.windll.kernel32.GetShortPathNameW(py_exec, buf, 1024):
+                py_exec = buf.value
+        except Exception:
+            pass
     os.environ["PYSPARK_PYTHON"] = py_exec
     os.environ["PYSPARK_DRIVER_PYTHON"] = py_exec
 

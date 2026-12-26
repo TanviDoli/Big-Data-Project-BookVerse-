@@ -1,0 +1,118 @@
+{
+  "profile": "dev",
+  "generated_at": "2026-12-23T15:35:12.560668+00:00",
+  "runtime_seconds": 264.96,
+  "raw_files_bytes": {
+    "books_json": 9202235168,
+    "interactions_csv": 4318621741,
+    "book_id_map_csv": 37846957,
+    "user_id_map_csv": 34934710,
+    "authors_json": 105936030,
+    "genres_json": 199903667
+  },
+  "total_id_map_counts": {
+    "book_id_map_rows": 2360650,
+    "user_id_map_rows": 876145
+  },
+  "interaction_scan": {
+    "scan_limit": 2500000,
+    "rows_scanned": 2500000,
+    "null_key_or_rating_rows": 0,
+    "zero_rating_implicit_rows": 1316141,
+    "explicit_1_to_5_before_dedup": 1183859,
+    "explicit_1_to_5_after_dedup": 1183859,
+    "duplicate_explicit_pairs": 0,
+    "explicit_mapped_rows": 1183859,
+    "raw_rating_distribution": {
+      "0": 1316141,
+      "1": 21568,
+      "2": 71829,
+      "3": 275969,
+      "4": 443283,
+      "5": 371210
+    },
+    "is_read_distribution": {
+      "1": 1262237,
+      "0": 1237763
+    },
+    "zero_rating_note": "In UCSD Goodreads interactions, rating=0 indicates a shelved/read interaction without an explicit 1-5 star score; excluded from explicit ALS and tracked separately."
+  },
+  "cleaned_dataset": {
+    "num_ratings": 688064,
+    "num_users": 4843,
+    "num_books": 20000,
+    "num_unique_works": 18929,
+    "num_authors": 8598,
+    "sparsity": 0.992896,
+    "density": 0.007104,
+    "avg_ratings_per_user": 142.07,
+    "avg_ratings_per_book": 34.4,
+    "clean_rating_distribution": {
+      "1": 12238,
+      "2": 38614,
+      "3": 149575,
+      "4": 254941,
+      "5": 232696
+    },
+    "min_book_interactions": 5,
+    "min_user_interactions": 8,
+    "books_with_description": 19450,
+    "books_with_description_pct": 97.25,
+    "books_with_valid_cover": 13798,
+    "books_with_valid_cover_pct": 68.99,
+    "books_with_genres": 19999,
+    "books_with_genres_pct": 100.0,
+    "books_with_authors": 19999,
+    "books_with_authors_pct": 100.0,
+    "books_tagged_english": 17563,
+    "top_genres": [
+      {
+        "genre": "fiction",
+        "book_count": 18994
+      },
+      {
+        "genre": "romance",
+        "book_count": 10810
+      },
+      {
+        "genre": "fantasy, paranormal",
+        "book_count": 9218
+      },
+      {
+        "genre": "mystery, thriller, crime",
+        "book_count": 8561
+      },
+      {
+        "genre": "young-adult",
+        "book_count": 8046
+      },
+      {
+        "genre": "history, historical fiction, biography",
+        "book_count": 6659
+      },
+      {
+        "genre": "non-fiction",
+        "book_count": 2878
+      },
+      {
+        "genre": "children",
+        "book_count": 2639
+      },
+      {
+        "genre": "comics, graphic",
+        "book_count": 2126
+      },
+      {
+        "genre": "poetry",
+        "book_count": 647
+      }
+    ]
+  },
+  "output_paths": {
+    "ratings_parquet": "C:\\Users\\Tanvi\\Desktop\\Books\\Sem-6\\Big Data\\Case Study\\data\\processed\\dev\\ratings.parquet",
+    "books_parquet": "C:\\Users\\Tanvi\\Desktop\\Books\\Sem-6\\Big Data\\Case Study\\data\\processed\\dev\\books.parquet",
+    "authors_parquet": "C:\\Users\\Tanvi\\Desktop\\Books\\Sem-6\\Big Data\\Case Study\\data\\processed\\dev\\authors.parquet",
+    "user_map_parquet": "C:\\Users\\Tanvi\\Desktop\\Books\\Sem-6\\Big Data\\Case Study\\data\\processed\\dev\\user_map.parquet",
+    "book_map_parquet": "C:\\Users\\Tanvi\\Desktop\\Books\\Sem-6\\Big Data\\Case Study\\data\\processed\\dev\\book_map.parquet"
+  }
+}

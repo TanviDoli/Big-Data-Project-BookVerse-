@@ -166,7 +166,7 @@ def run_prepare(profile: str, force: bool = False) -> dict:
 
     # Step 1: Extract coherent prefix of interactions (sorted by user_id -> preserves full user histories!)
     scan_limit = int(pcfg["interaction_scan_limit"])
-    prefix_csv = out_dir / "_raw_interactions_prefix.csv"
+    prefix_csv = out_dir / "raw_interactions_prefix.csv"
     t_prefix = time.time()
     n_scanned = _stream_prefix_csv(raw_paths["interactions_csv"], prefix_csv, scan_limit)
     print(f"[prepare:{profile}] Prepared interaction prefix: {n_scanned:,} rows ({time.time() - t_prefix:.1f}s)")
