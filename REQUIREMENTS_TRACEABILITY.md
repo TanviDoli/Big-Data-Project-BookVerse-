@@ -20,8 +20,8 @@ Authoritative source: `BOOKVERSE_MASTER_SPEC.md` (unchanged).
 | R-14 | Real local MongoDB feature store (all 16 collections + indexes) (§13) | `backend/app/db/mongo.py`, `scripts/import_to_mongodb.py` | 20,000 books/embeddings/factors, 8,598 authors, 10 genres imported | DONE |
 | R-15 | FastAPI backend, Argon2id, HttpOnly JWT, RBAC, zero default accounts (§14) | `backend/app/` | `tests/integration/test_api_and_mongo.py` (all pass; 0 default users) | DONE |
 | R-16 | Live new-book ingestion (pending/processing/ready/failed, retry, no ALS retrain) (§12) | `backend/app/services/ingestion.py` | Integration test verifies sync NLP-to-ALS + eligibility | DONE |
-| R-17 | Frontend: Landing, Auth, Onboarding, Home (new + Explore), Details, Library, Profile, Admin (§15) | `frontend/` | Vite production build passed; browser E2E inspection running | IN PROGRESS |
-| R-18 | Dark (#101018/#191923/#7955DC/#A78BFA) & Light themes, responsive (§15) | `frontend/` | CSS tokens + Tailwind dark/light; browser verification running | IN PROGRESS |
+| R-17 | Frontend: Landing, Auth, Onboarding, Home (new + Explore), Details, Library, Profile, Admin (§15) | `frontend/` | Vite build + Playwright E2E (`test_bookverse_e2e.py`) passed | DONE |
+| R-18 | Dark (#101018/#191923/#7955DC/#A78BFA) & Light themes, responsive (§15) | `frontend/` | Verified via Playwright + 10 screenshots (desktop & mobile) | DONE |
 | R-19 | No research dashboard, no cold-start simulator, no hardcoded recs/fake scores (§15) | `frontend/`, `backend/` | Code audit + withheld ratings nulled on `catalogue_type="new"` | DONE |
 | R-20 | Documentation, Mermaid diagrams, startup & demo scripts (§17, §20) | `docs/ACADEMIC_REPORT.md`, `README.md`, `scripts/start_bookverse.ps1` | Complete & updated with verified numbers | DONE |
 | R-21 | Progressive scaling (`smoke` -> `dev`) & optimization (§18) | `configs/profiles.yaml`, mean-centered ALS + grid search | `smoke` -> `dev` (688k ratings, 20k books) completed | DONE |

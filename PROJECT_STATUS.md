@@ -14,9 +14,10 @@
 - **NLP Embeddings:** TF-IDF+SVD (256-d), Word2Vec (200-d), Sentence-BERT `all-MiniLM-L6-v2` (384-d) for all `20,000` books.
 - **Mappers:** Item mapper `tfidf_svd + mlp_mse` (`WC_val_NDCG@10=0.0671`); User mapper `ridge(alpha=1000.0)` (`CW5_val_NDCG@10=0.0504`).
 - **MongoDB Feature Store:** `20,000` books (`16,998` existing, `3,002` new), `20,000` embeddings, `20,000` factors, `8,598` authors, `10` genres, `0` default user accounts.
-- **Tests:** `7/7` unit tests + `2/2` integration tests (`9/9` total) PASSING.
+- **Tests:** `7/7` unit tests + `2/2` integration tests + `1/1` full Playwright E2E browser test (`10/10` total) PASSING with zero console/page/network errors.
+- **Browser Screenshots:** 10 verified screenshots captured in `reports/screenshots/` (`01_landing_dark.png` through `10_admin_console.png`, including Light theme & Mobile `390x844` overflow checks).
 - **Frontend Production Build:** `tsc && vite build` passed with zero errors.
 
 ## Blockers / Notes
 - **No NVIDIA CUDA GPU:** Executed on CPU (`i7-1355U`, `13.55 GB` RAM) with documented CPU fallback.
-- **Browser Subagent Chrome Remote Debugging:** Chrome `DevToolsActivePort` was not active in the user's browser profile (`chrome://inspect/#remote-debugging`), so interactive browser screenshots could not be captured automatically; backend/frontend HTTP serving and full API/MongoDB E2E workflows were verified directly via `httpx` and `pytest`.
+- **No reliable timestamps in `goodreads_interactions.csv`:** Deterministic work-grouped and user-stratified splits used instead of chronological splits.

@@ -115,6 +115,27 @@ def me(user: dict = Depends(get_current_user)):
     return {"user": _public_user(user)}
 
 
+@router.get("/session")
+def session_status(request: Request):
+    """Non-erroring session check for browser initialization (avoids 401 console noise)."""
+    from backend.app.core.security import _extract_token, decode_access_token
+
+    tok = _extract_token(request)
+    if not tok:
+        return {"authenticated": False, "user": None}
+    try:
+        payload = decode_access_token(tok)
+        uid = payload.get("sub")
+        if not uid:
+            return {"authenticated": False, "user": None}
+        user = get_db().users.find_one({"user_id": uid, "is_active": {"$ne": False}})
+        if not user:
+            return {"authenticated": False, "user": None}
+        return {"authenticated": True, "user": _public_user(user)}
+    except Exception:
+        return {"authenticated": False, "user": None}
+
+
 @router.post("/change-password")
 def change_password(payload: ChangePasswordRequest, user: dict = Depends(get_current_user)):
     db = get_db()

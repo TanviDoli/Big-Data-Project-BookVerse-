@@ -37,7 +37,6 @@ export function BookCover({ src, title, author, className = "" }: Props) {
     <img
       src={src}
       alt={title}
-      loading="lazy"
       onError={() => setFailed(true)}
       className={`object-cover ${className}`}
     />
