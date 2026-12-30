@@ -56,3 +56,11 @@ metastore_db/
 Thumbs.db
 .vscode/
 .idea/
+*.json.gz
+.env.*
+!.env.example
+mongodb_data/
+mongo_data/
+*.wt
+test-results/
+playwright-report/
